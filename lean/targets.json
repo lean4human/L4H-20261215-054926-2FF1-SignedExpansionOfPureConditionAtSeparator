@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0",
-      "source": {
-        "revision": "de739236cbde00379b51ec74af66fa88dd3593cb",
-        "path": "README.md",
-        "sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 11, Lemma 4.1",
-        "prior_credit": "Dubin and Peled prove Lemma 4.1 in Section 4."
-      },
       "reading": {
         "en": {
           "statement": "The pure condition equals a signed sum of products of the two augmented pure conditions over all allocations giving each side of order $m$ exactly $dm-\\binom{d+1}2$ edges. Each sign is fixed independently of coordinates.",
@@ -36,7 +23,44 @@
           "title": "沿分隔集展开纯条件的带符号公式",
           "value": "该展开允许多个满足边数约束的分配。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "A complete separator admits only the empty allocation.",
+        "correspondence": {
+          "conclusion": "The pure condition equals a signed sum of products of the two augmented pure conditions over all allocations giving each side of order $m$ exactly $dm-\\binom{d+1}2$ edges. Each sign is fixed independently of coordinates.",
+          "correspondence": "The finite subtype contains every admissible partition. Restriction along increasing embeddings supplies the side coordinates. The sign function is chosen before evaluation. All choices are multivariate polynomials evaluated on the corresponding placements. Normalization therefore determines the value even where all anchor factors vanish, by cancellation in a polynomial domain.",
+          "definitions": "Fix $d\\ge2$. A simple graph on $n\\ge d+2$ vertices has $dn-\\binom{d+1}2$ edges and full generic rigidity row rank in dimension $d$. Fix two proper vertex subsets covering the graph, meeting in a set $S$ of $d$ vertices, with no cross edges outside $S$. Allocate all missing edges inside $S$ between the two induced sides. Use pure conditions normalized by the complete anchor determinant, assigning zero to dependent graphs.",
+          "hypotheses": "Only allocations satisfying both edge counts index the sum.",
+          "reviewer": "site-review-ib1rKjdetxPwjdOBCxrXnTR2jkVkYO6eXkTZFCsVUiE",
+          "scope": "p. 11, Lemma 4.1",
+          "source_statement": "Lemma 4.1. Let G be a minimally d-rigid graph with a separator S of size d, and let\nU1,U2 be the sides of an S-decomposition. Write $F=\\binom{S}{2}\\setminus E(G)$ and $H_i(F_i)=G[U_i]+F_i$ for $F_i\\subseteq F$. Then $P_G=\\sum_{F=F_1\\dot\\cup F_2}\\varepsilon(F_1,F_2)P_{H_1(F_1)}P_{H_2(F_2)}$, where the sum is over partitions for which $|E(H_i(F_i))|=d|U_i|-\\binom{d+1}{2}$ for $i=1,2$, and each $\\varepsilon(F_1,F_2)$ is a sign."
+        },
+        "dependencies": "Tied determinants, generic rank, finite sums and ordered relabelling.",
+        "domains": "Real placements of finite labelled graphs.",
+        "evidence": {
+          "audit_sha256": "06b49c3a45102b517326f16ce528be34051174c08ac130976280008e140c8347",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06832dabc6f4ca4c32abff08af53be85f1bc88bed09c1d3c8556d12b90776e1b"
+        },
+        "nonvacuity": "Two simplices glued along a common facet give a single term.",
+        "preparer": "site-publication-de739236cbde00379b51ec74af66fa88dd3593cb",
+        "reviewer": "site-review-ib1rKjdetxPwjdOBCxrXnTR2jkVkYO6eXkTZFCsVUiE",
+        "source_sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
+        "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 11, Lemma 4.1",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled prove Lemma 4.1 in Section 4.",
+        "revision": "de739236cbde00379b51ec74af66fa88dd3593cb",
+        "sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f"
+      },
+      "state": "ready",
+      "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0"
     }
   }
 }
