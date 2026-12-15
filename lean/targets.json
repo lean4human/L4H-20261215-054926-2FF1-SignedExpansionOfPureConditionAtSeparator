@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF1-SignedExpansionOfPureConditionAtSeparator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0",
+      "source": {
+        "revision": "de739236cbde00379b51ec74af66fa88dd3593cb",
+        "path": "README.md",
+        "sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 11, Lemma 4.1",
+        "prior_credit": "Dubin and Peled prove Lemma 4.1 in Section 4."
+      },
+      "reading": {
+        "en": {
+          "statement": "The pure condition equals a signed sum of products of the two augmented pure conditions over all allocations giving each side of order $m$ exactly $dm-\\binom{d+1}2$ edges. Each sign is fixed independently of coordinates.",
+          "title": "Signed expansion of the pure condition at a separator",
+          "value": "The expansion remains valid when multiple allocations satisfy the edge counts."
+        },
+        "zh": {
+          "statement": "原图纯条件等于两个增广图的纯条件乘积的带符号和，求和取遍使每个 $m$ 阶侧图具有 $dm-\\binom{d+1}2$ 条边的分配。每项符号与坐标无关。",
+          "title": "沿分隔集展开纯条件的带符号公式",
+          "value": "该展开允许多个满足边数约束的分配。"
+        }
+      }
+    }
+  }
 }
