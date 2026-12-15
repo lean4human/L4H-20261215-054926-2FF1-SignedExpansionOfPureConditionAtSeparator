@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 4.1. Let G be a minimally d-rigid graph with a separator S of size d, and let\nU1,U2 be the sides of an S-decomposition. Write $F=\\binom{S}{2}\\setminus E(G)$ and $H_i(F_i)=G[U_i]+F_i$ for $F_i\\subseteq F$. Then $P_G=\\sum_{F=F_1\\dot\\cup F_2}\\varepsilon(F_1,F_2)P_{H_1(F_1)}P_{H_2(F_2)}$, where the sum is over partitions for which $|E(H_i(F_i))|=d|U_i|-\\binom{d+1}{2}$ for $i=1,2$, and each $\\varepsilon(F_1,F_2)$ is a sign.",
+      "id": "puresplit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalRigid d G → ∀ S U V, splitAt G d S U V →\n    ∀ Q : {m : ℕ} → SimpleGraph (Fin m) → MvPolynomial (Fin m × Fin d) ℝ,\n    let P : {m : ℕ} → SimpleGraph (Fin m) → (Fin m → Fin d → ℝ) → ℝ :=\n      fun {_} H p => MvPolynomial.eval (fun z => p z.1 z.2) (Q H)\n    (∀ {m : ℕ} (H : SimpleGraph (Fin m)),\n      H.edgeSet.ncard = d*m - Nat.choose (d+1) 2 → normalized H (P H)) →\n    let parts := {F : Set (Sym2 (Fin n)) | F ⊆ missing G S ∧\n      (sideGraph G U F).edgeSet.ncard = d*U.card - Nat.choose (d+1) 2 ∧\n      (sideGraph G V (missing G S \\ F)).edgeSet.ncard = d*V.card - Nat.choose (d+1) 2}\n    ∃ s : Set (Sym2 (Fin n)) → ℝ, (∀ F, s F = 1 ∨ s F = -1) ∧\n      ∀ p, P G p = ∑ᶠ F : ↥parts, s F.val *\n        P (sideGraph G U F.val) (p ∘ U.orderEmbOfFin rfl) *\n        P (sideGraph G V (missing G S \\ F.val)) (p ∘ V.orderEmbOfFin rfl)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-de739236cbde00379b51ec74af66fa88dd3593cb",
+  "reading": {
+    "en": {
+      "contribution": "The formula retains every eligible partition and its sign.",
+      "credit": "Dubin and Peled prove Lemma 4.1 in Section 4.",
+      "motivation": "The expansion remains valid when multiple allocations satisfy the edge counts.",
+      "statement": "The pure condition equals a signed sum of products of the two augmented pure conditions over all allocations giving each side of order $m$ exactly $dm-\\binom{d+1}2$ edges. Each sign is fixed independently of coordinates.",
+      "title": "Signed expansion of the pure condition at a separator"
+    },
+    "zh": {
+      "contribution": "公式保留所有符合条件的分配及其符号。",
+      "credit": "Dubin 和 Peled 在第四节证明引理 4.1。",
+      "motivation": "该展开允许多个满足边数约束的分配。",
+      "statement": "原图纯条件等于两个增广图的纯条件乘积的带符号和，求和取遍使每个 $m$ 阶侧图具有 $dm-\\binom{d+1}2$ 条边的分配。每项符号与坐标无关。",
+      "title": "沿分隔集展开纯条件的带符号公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF1-SignedExpansionOfPureConditionAtSeparator",
+  "review_scope": {
+    "boundary_cases": "A complete separator admits only the empty allocation.",
+    "correspondence": {
+      "conclusion": "The pure condition equals a signed sum of products of the two augmented pure conditions over all allocations giving each side of order $m$ exactly $dm-\\binom{d+1}2$ edges. Each sign is fixed independently of coordinates.",
+      "correspondence": "The finite subtype contains every admissible partition. Restriction along increasing embeddings supplies the side coordinates. The sign function is chosen before evaluation. All choices are multivariate polynomials evaluated on the corresponding placements. Normalization therefore determines the value even where all anchor factors vanish, by cancellation in a polynomial domain.",
+      "definitions": "Fix $d\\ge2$. A simple graph on $n\\ge d+2$ vertices has $dn-\\binom{d+1}2$ edges and full generic rigidity row rank in dimension $d$. Fix two proper vertex subsets covering the graph, meeting in a set $S$ of $d$ vertices, with no cross edges outside $S$. Allocate all missing edges inside $S$ between the two induced sides. Use pure conditions normalized by the complete anchor determinant, assigning zero to dependent graphs.",
+      "hypotheses": "Only allocations satisfying both edge counts index the sum.",
+      "reviewer": "site-review-ib1rKjdetxPwjdOBCxrXnTR2jkVkYO6eXkTZFCsVUiE",
+      "scope": "p. 11, Lemma 4.1",
+      "source_statement": "Lemma 4.1. Let G be a minimally d-rigid graph with a separator S of size d, and let\nU1,U2 be the sides of an S-decomposition. Write $F=\\binom{S}{2}\\setminus E(G)$ and $H_i(F_i)=G[U_i]+F_i$ for $F_i\\subseteq F$. Then $P_G=\\sum_{F=F_1\\dot\\cup F_2}\\varepsilon(F_1,F_2)P_{H_1(F_1)}P_{H_2(F_2)}$, where the sum is over partitions for which $|E(H_i(F_i))|=d|U_i|-\\binom{d+1}{2}$ for $i=1,2$, and each $\\varepsilon(F_1,F_2)$ is a sign."
+    },
+    "dependencies": "Tied determinants, generic rank, finite sums and ordered relabelling.",
+    "domains": "Real placements of finite labelled graphs.",
+    "nonvacuity": "Two simplices glued along a common facet give a single term.",
+    "preparer": "site-publication-de739236cbde00379b51ec74af66fa88dd3593cb",
+    "reviewer": "site-review-ib1rKjdetxPwjdOBCxrXnTR2jkVkYO6eXkTZFCsVUiE",
+    "source_sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
+    "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 11, Lemma 4.1",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove Lemma 4.1 in Section 4.",
+    "revision": "de739236cbde00379b51ec74af66fa88dd3593cb",
+    "sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f"
+  },
+  "source_digest": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
+  "sources": {
+    "README.md": {
+      "sha256": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef minimalRigid {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 ∧\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p\n\nabbrev Bar (d : ℕ) := {ij : Fin d × Fin d // ij.1 ≤ ij.2}\n\nabbrev TiedRow {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) :=\n  {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} ⊕ Bar d\n\nnoncomputable def tiedDet {n d : ℕ} (G : SimpleGraph (Fin n))\n    (a : Fin d ↪ Fin n) (ord : Fin n × Fin d ≃ TiedRow d G)\n    (p : Fin n → Fin d → ℝ) (x : Bar d → Fin d → ℝ) : ℝ :=\n  Matrix.det (fun i z : Fin n × Fin d =>\n    match ord i with\n    | .inl e => rigidityMatrix G p e z\n    | .inr b => if z.1 = a b.val.1 then p z.1 z.2 - x b z.2 else 0)\n\ndef normalized {n d : ℕ} (G : SimpleGraph (Fin n)) (P : (Fin n → Fin d → ℝ) → ℝ) : Prop :=\n  ∀ (a : Fin d ↪ Fin n) (g : Fin n × Fin d ≃ TiedRow d G)\n    (h : Fin d × Fin d ≃ TiedRow d (⊤ : SimpleGraph (Fin d))),\n    ∃ s : ℝ, (s = 1 ∨ s = -1) ∧ ∀ p x, tiedDet G a g p x =\n      s * tiedDet ⊤ (Function.Embedding.refl (Fin d)) h (p ∘ a) x * P p\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ndef missing {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :\n    Set (Sym2 (Fin n)) :=\n  {e | ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ ¬ G.Adj x y ∧ e = s(x,y)}\n\ndef sideGraph {n : ℕ} (G : SimpleGraph (Fin n)) (U : Finset (Fin n))\n    (F : Set (Sym2 (Fin n))) : SimpleGraph (Fin U.card) where\n  Adj i j := i ≠ j ∧ (G.Adj (U.orderEmbOfFin rfl i) (U.orderEmbOfFin rfl j) ∨\n    s(U.orderEmbOfFin rfl i,U.orderEmbOfFin rfl j) ∈ F)\n  symm := by\n    constructor\n    intro i j h\n    rw [Sym2.eq_swap]\n    exact ⟨h.1.symm, h.2.imp_left (fun hij => hij.symm)⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef splitAt {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) (S U V : Finset (Fin n)) :=\n  S.card = d ∧ U ∪ V = Finset.univ ∧ U ∩ V = S ∧\n  (U \\ S).Nonempty ∧ (V \\ S).Nonempty ∧\n  ∀ u ∈ U \\ S, ∀ v ∈ V \\ S, ¬ G.Adj u v\n\ndef rigidAt {m : ℕ} (d : ℕ) (H : SimpleGraph (Fin m)) :=\n  ∀ p : Fin m → Fin d → ℝ, genericPlacement p → rankRigid H p\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalRigid d G → ∀ S U V, splitAt G d S U V →\n    ∀ Q : {m : ℕ} → SimpleGraph (Fin m) → MvPolynomial (Fin m × Fin d) ℝ,\n    let P : {m : ℕ} → SimpleGraph (Fin m) → (Fin m → Fin d → ℝ) → ℝ :=\n      fun {_} H p => MvPolynomial.eval (fun z => p z.1 z.2) (Q H)\n    (∀ {m : ℕ} (H : SimpleGraph (Fin m)),\n      H.edgeSet.ncard = d*m - Nat.choose (d+1) 2 → normalized H (P H)) →\n    let parts := {F : Set (Sym2 (Fin n)) | F ⊆ missing G S ∧\n      (sideGraph G U F).edgeSet.ncard = d*U.card - Nat.choose (d+1) 2 ∧\n      (sideGraph G V (missing G S \\ F)).edgeSet.ncard = d*V.card - Nat.choose (d+1) 2}\n    ∃ s : Set (Sym2 (Fin n)) → ℝ, (∀ F, s F = 1 ∨ s F = -1) ∧\n      ∀ p, P G p = ∑ᶠ F : ↥parts, s F.val *\n        P (sideGraph G U F.val) (p ∘ U.orderEmbOfFin rfl) *\n        P (sideGraph G V (missing G S \\ F.val)) (p ∘ V.orderEmbOfFin rfl)",
+    "state": "preparing",
+    "target_digest": "129c58870273417ba2380f7d390eda59ed1c3f2396492f198b1b3fe8d32146d0"
+  },
+  "target_id": "proposition"
+}

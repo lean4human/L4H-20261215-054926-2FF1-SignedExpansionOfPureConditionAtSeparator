@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty missing-edge set allows only the empty allocation when both sides have the prescribed counts. A nonrigid side with the prescribed count has zero pure condition.",
+      "clause": "puresplit",
+      "conclusion": "The source and target express a signed sum of the two augmented pure conditions over exactly the admissible allocations. Each sign is either plus one or minus one and does not vary with the coordinates.",
+      "definitions": "The missing edges are pairs inside the separator. The set indexing the sum chooses one allocation and gives its complement to the other side.",
+      "dependencies": "The proof expands a determinant with common ordered anchors and cancels the anchor determinant as a nonzero polynomial. Normalization on an actual side has admissible anchors and square row indices.",
+      "hypotheses": "The parent is minimally rigid. Both sides meet in exactly dimension many vertices and have no cross edges. Only allocations satisfying both Maxwell edge counts enter the sum.",
+      "nonvacuity": "Two complete simplexes joined across a common facet give a minimally rigid parent graph with a separator of size dimension. Both sides satisfy the prescribed counts.",
+      "quantifiers": "All admissible dimensions, minimally rigid graphs, separator splits, and normalized polynomial families are covered. Signs are chosen before the placement varies.",
+      "scope_and_credit": "Dubin and Peled prove Lemma 4.1 across pages eleven through thirteen, using White and Whiteley's normalization for the pure condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06832dabc6f4ca4c32abff08af53be85f1bc88bed09c1d3c8556d12b90776e1b",
+  "repository": "lean4human/L4H-20261215-054926-2FF1-SignedExpansionOfPureConditionAtSeparator",
+  "reviewer_operation": "site-review-ib1rKjdetxPwjdOBCxrXnTR2jkVkYO6eXkTZFCsVUiE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All admissible dimensions, minimally rigid graphs, separator splits, and normalized polynomial families are covered. Signs are chosen before the placement varies. The source and target express a signed sum of the two augmented pure conditions over exactly the admissible allocations. Each sign is either plus one or minus one and does not vary with the coordinates. The proof expands a determinant with common ordered anchors and cancels the anchor determinant as a nonzero polynomial. Normalization on an actual side has admissible anchors and square row indices. Dubin and Peled prove Lemma 4.1 across pages eleven through thirteen, using White and Whiteley's normalization for the pure condition.",
+  "source_digest": "287751e2c2e11621b4a183470065fe32be52d3a5908ec4be6564937d8cbed41f",
+  "target_id": "proposition"
+}
